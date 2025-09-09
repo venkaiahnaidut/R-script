@@ -1,0 +1,6 @@
+suppressPackageStartupMessages(library(tidyverse)); library(janitor)
+csvs <- list.files('data/raw', pattern='\\.csv$', full.names=TRUE)
+stopifnot(length(csvs) > 0)
+datasets <- lapply(csvs, \(p){ nm <- tools::file_path_sans_ext(basename(p)); readr::read_csv(p, show_col_types=FALSE) |> clean_names() |> mutate(_source=nm) })
+names(datasets) <- tools::file_path_sans_ext(basename(csvs))
+saveRDS(datasets, 'data/processed/_datasets_raw.rds')

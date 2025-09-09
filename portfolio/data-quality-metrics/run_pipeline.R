@@ -1,0 +1,6 @@
+source('R/01_read_all.R')
+source('R/02_clean_validate_generic.R')
+source('R/03_profile_summarise.R')
+if (!dir.exists('outputs')) dir.create('outputs', recursive=TRUE)
+rmarkdown::render('reports/data_quality_report.Rmd', output_file='outputs/data_quality_report.html', quiet=TRUE)
+message('Done -> outputs/data_quality_report.html')

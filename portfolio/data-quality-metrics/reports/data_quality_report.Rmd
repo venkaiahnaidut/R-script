@@ -1,0 +1,35 @@
+---
+title: "Data Quality Report — Generic Template"
+output: 
+  html_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+---
+
+```r
+knitr::opts_chunk$set(message = FALSE, warning = FALSE)
+library(tidyverse); library(scales)
+```
+# Overview
+This report shows data quality checks and profiles for CSVs loaded from `data/raw/`.
+
+# Validation results
+```r
+val_files <- list.files('../outputs', pattern='^validation_.*csv$', full.names=TRUE)
+if (length(val_files)) {
+  tibble(file = basename(val_files), rows = sapply(val_files, readr::read_csv, show_col_types=FALSE) |> purrr::map_int(nrow))
+} else tibble(note='No validation issues found (demo data).')
+```
+
+# Column profiles
+```r
+profiles <- readr::read_csv('../data/processed/column_profiles.csv', show_col_types=FALSE)
+head(profiles, 20)
+```
+
+# Row counts by dataset
+```r
+profiles |> distinct(dataset, n) |>
+  ggplot(aes(dataset, n)) + geom_col() + coord_flip() + labs(x=NULL, y='Rows', title='Row counts by dataset')
+```
